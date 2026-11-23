@@ -1,0 +1,118 @@
+site_name: AWS Certified AI Practitioner (AIF-C01) 学習ノート
+
+nav:
+  - 概要: index.md
+  - 分野別重要用語集:
+      - 第1分野 AI/MLの基礎: glossary/domain1-ai-ml-fundamentals.md
+      - 第2分野 生成AIの基礎: glossary/domain2-generative-ai.md
+      - 第3分野 基盤モデルの応用: glossary/domain3-foundation-models.md
+      - 第4分野 責任あるAI: glossary/domain4-responsible-ai.md
+      - 第5分野 セキュリティとガバナンス: glossary/domain5-security-compliance.md
+  - 出題分野別学習資料:
+      - 第1分野 AI/MLの基礎: topics/domain1-ai-ml-fundamentals/index.md
+      - 第2分野 生成AIの基礎: topics/domain2-generative-ai/index.md
+      - 第3分野 基盤モデルの応用: topics/domain3-foundation-models/index.md
+      - 第4分野 責任あるAI: topics/domain4-responsible-ai/index.md
+      - 第5分野 セキュリティとガバナンス: topics/domain5-security-compliance/index.md
+  - 参考資料:
+      - 機械学習 (ML) 基礎: resource/ml/index.md
+      - ディープラーニング (DL) 基礎: resource/dl/index.md
+      - 強化学習 (RL) 基礎: resource/rl/index.md
+      - ML/DL/RL サンプルコード:
+          - サンプル一覧: resource/code-sample/index.md
+          - 画像分類 (MNIST):
+              - 概要・比較: resource/code-sample/mnist/index.md
+              - 01 NumPy 1層 NN: resource/code-sample/mnist/01_numpy_single_layer_nn.ipynb
+              - 02 NumPy 2層 MLP: resource/code-sample/mnist/02_numpy_double_layer_nn.ipynb
+              - 03 NumPy 1層 CNN: resource/code-sample/mnist/03_numpy_signle_cnn.ipynb
+              - 04 NumPy 2層 CNN: resource/code-sample/mnist/04_numpy_double_cnn.ipynb
+              - 05 PyTorch 2層 CNN + 水増し: resource/code-sample/mnist/05_pytorch_double_cnn_data_argu.ipynb
+          - テーブル分類 (Telco 顧客解約予測):
+              - 概要・比較: resource/code-sample/telco/index.md
+              - 01 ロジスティック回帰 (ベースライン): resource/code-sample/telco/01_logistic_regression.ipynb
+              - 02 ロジスティック回帰 (改善編): resource/code-sample/telco/02_logistic_regression.ipynb
+              - 03 木系・GBDT モデル比較: resource/code-sample/telco/03_boost_model.ipynb
+              - 04 Optuna 最適化: resource/code-sample/telco/04_boost_optuna.ipynb
+          - クラスタリング (k-means):
+              - Iris クラスタリング: resource/code-sample/k-means/sample.ipynb
+          - 時系列予測 (RNN / LSTM / GRU):
+              - RNN サンプル: resource/code-sample/time-series/rnn-sample.ipynb
+              - LSTM サンプル: resource/code-sample/time-series/lstm-sample.ipynb
+              - GRU サンプル: resource/code-sample/time-series/gru-sample.ipynb
+          - 強化学習 (RL):
+              - 01 Q-Learning: resource/code-sample/reinforcement-learning/01_q_learning.ipynb
+              - 02 SARSA: resource/code-sample/reinforcement-learning/02_sarsa.ipynb
+              - 03 DQN: resource/code-sample/reinforcement-learning/03_dqn.ipynb
+              - 04 REINFORCE: resource/code-sample/reinforcement-learning/04_reinforce.ipynb
+    
+theme:
+  name: material
+  lang: ja
+  palette:
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      primary: blue
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      primary: blue grey
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    # ナビゲーションのグループ化表示制御
+    - navigation.sections
+    #- navigation.expand
+    # コードブロックのコピーボタン
+    - content.code.copy
+
+# フォントサイズ等の画面表示を変更する場合の設定項目
+#extra_css:
+#  - css/custom.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - tags
+  - search:
+      lang: ja
+  - mkdocs-jupyter:
+      execute: false
+      include_source: true
+      ignore_h1_titles: true
+  # pip install mkdocs-git-revision-date-localized-plugin
+  - git-revision-date-localized:
+      # MKDOCS_CI 環境変数が true にセットされていた場合にプラグインが有効
+      enabled: !ENV [MKDOCS_CI, false]
+      enable_creation_date: true
+
+markdown_extensions:
+  - toc:
+      toc_depth: 4
+  - admonition
+  - pymdownx.details
+  - footnotes
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - attr_list
+  - md_in_html
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: true

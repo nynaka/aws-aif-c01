@@ -23,6 +23,7 @@ AWS Certified AI Practitioner (AIF-C01) の第1分野「AIおよび機械学習�
     - 自然言語: Amazon Comprehend (感情・固有表現抽出), Amazon Translate (翻訳), Amazon Transcribe (音声認識/文字起こし), Amazon Polly (音声合成)
     - ビジョン・文書: Amazon Rekognition (画像・動画分析), Amazon Textract (OCR・帳票データ抽出)
     - 予測・レコメンド・不正検知・グラフ: Amazon Personalize (推薦), Amazon Fraud Detector (オンライン不正検知), Amazon Neptune ML (グラフ機械学習・不正検知), Amazon Forecast (時系列予測 ※現在は新規利用として SageMaker Canvas / DeepAR を推奨)
+    - 医療・ヘルスケア特化型: AWS HealthScribe (生成AIによる臨床ノート作成), Amazon Transcribe Medical (医療音声文字起こし), Amazon Comprehend Medical (医療NLP・PHI検出), AWS HealthLake (FHIR準拠医療データストア), AWS HealthImaging (医用画像管理), AWS HealthOmics (ゲノム・オミクス解析)
     - 機械学習プラットフォーム: Amazon SageMaker (Canvas: ノーコードML, Studio: ML統合開発環境, Unified Studio: データ分析・ML・生成AIの次世代統合開発環境)
 
 ```mermaid
@@ -285,6 +286,52 @@ flowchart TD
 
 ---
 
+### 1.9 医療・ヘルスケア特化型 AWS AI/ML サービス (AWS for Health)
+
+医療・ヘルスケア・ライフサイエンス分野では、専門的な医学用語の高精度な認識だけでなく、**HIPAA（医療保険の携行性と責任に関する法律）適格**や **PHI（保護対象保健情報: Protected Health Information）** の厳格な保護が求められます。AWS は汎用 AI サービス（Transcribe や Comprehend 等）とは別に、医療データ・臨床ワークフローに特化したフルマネージドサービス群を提供しています。
+
+```mermaid
+flowchart LR
+    subgraph ClinicalVoice ["① 診察会話・音声データ"]
+        Voice["医師・患者の診察音声 /<br>医師の口述筆記"]
+        Voice -->|"文字起こし＋生成AI臨床ノート"| HS["AWS HealthScribe<br>(生成AI / 根拠参照付き要約)"]
+        Voice -->|"医療専門用語のテキスト化"| TM["Amazon Transcribe Medical<br>(医療音声認識 STT)"]
+    end
+
+    subgraph ClinicalText ["② 非構造化医療テキスト"]
+        Text["電子カルテ (EHR) /<br>医師所見 / 退院サマリー"] --> CM["Amazon Comprehend Medical<br>(病名・薬剤・PHI抽出 /<br>ICD-10-CM・RxNorm・SNOMED CT)"]
+    end
+
+    subgraph HealthData ["③ 医療データ統合・画像・ゲノム基盤"]
+        HL["AWS HealthLake<br>(HL7 FHIR R4 データストア /<br>NLP構造化・SageMaker ML連携)"]
+        HI["AWS HealthImaging<br>(DICOM 医用画像 /<br>ペタバイト保管・サブ秒配信)"]
+        HO["AWS HealthOmics<br>(ゲノム・オミクス解析 /<br>創薬・個別化医療)"]
+    end
+
+    HS & TM & CM --> HL
+```
+
+#### 主要な医療・ヘルスケア特化型 AWS サービス一覧
+
+| サービス名 | カテゴリ | 主な機能・対応規格 | 試験対策キーワード・ユースケース |
+| :--- | :---: | :--- | :--- |
+| **AWS HealthScribe** | **生成AI /<br>臨床ノート作成** | ・音声認識と**生成AI**を組み合わせ、医師と患者の診察会話から**自動文字起こしと構造化された臨床ノート（主訴、現病歴、評価・治療計画等の要約）**を生成。<br>・話者分離（医師／患者）、臨床的に重要な発話と雑談の分類に対応。<br>・生成された臨床ノートの各項目が**元の文字起こしのどの発話に基づくかを紐づけるトレーサビリティ機能（根拠参照）**を備え、医師の事実確認（HITL）とハルシネーション軽減を支援。<br>・HIPAA 適格、顧客データが基盤モデルの再学習に利用されない。 | 診察会話の音声から**臨床ノートを自動生成**、生成AIによる医師の事務負担軽減、**元発話への根拠参照（トレーサビリティ）** |
+| **Amazon Transcribe Medical** | **医療音声認識<br>(STT / ASR)** | ・医師の口述筆記（ディクテーション）や診察会話の音声を、プライマリケア・循環器科・腫瘍学・放射線科などの**診療科別医療用語**に対応して高精度にテキスト化。<br>・リアルタイムストリーミングおよびバッチ文字起こし、話者分離に対応（HIPAA 適格）。 | 医療音声の**正確な文字起こし（テキスト化）のみ**、電子カルテへの音声入力、口述筆記の自動化 |
+| **Amazon Comprehend Medical** | **医療特化型 NLP** | ・電子カルテ、医師の所見、臨床試験レポートなどの**非構造化医療テキスト**から、病状・薬剤・投薬量・頻度・検査・処置・解剖学的部位を自動抽出。<br>・**PHI（保護対象保健情報）の検出**により匿名化・コンプライアンス保護を支援。<br>・抽出した医療概念を国際標準コード体系（**ICD-10-CM**［疾病分類］、**RxNorm**［薬剤］、**SNOMED CT**［臨床用語］）へ自動マッピング（Ontology Linking）。 | 非構造化カルテからの**病名・薬剤・PHI 抽出**、標準医療コード（**ICD-10-CM / RxNorm / SNOMED CT**）への紐づけ |
+| **AWS HealthLake** | **医療データストア /<br>FHIR・ML分析** | ・複数システムに散在する構造化・非構造化の医療データを国際標準規格 **HL7 FHIR (R4)** 形式で統合・保存・クエリできるフルマネージドデータストア（HIPAA 適格）。<br>・取り込んだ非構造化テキストを内蔵 NLP で自動的にタグ付け・構造化し、患者の診療履歴を時系列で統合。<br>・**Amazon SageMaker** や QuickSight と連携し、疾病予測や集団健康管理（Population Health）の ML 分析を実行可能。 | **FHIR 形式**での電子カルテ・医療データ統合、時系列の患者データ検索、SageMaker 連携による疾病予測 |
+| **AWS HealthImaging** | **医用画像管理<br>(DICOM)** | ・CT、MRI、X線、超音波などの **DICOM** 形式の医用画像をペタバイト規模で低コストに一元保存・変換・分析（HIPAA 適格）。<br>・**サブ秒（1秒未満）の低レイテンシ**で画像をストリーミング表示でき、画像診断 AI（SageMaker 等）への高速データ供給にも対応。 | **DICOM 医用画像**（CT / MRI / X線）の大規模保存、低レイテンシ配信、医用画像 AI ワークフロー |
+| **AWS HealthOmics** | **ゲノム・オミクス<br>解析** | ・ゲノム（DNA/RNA）、トランスクリプトームなどの**オミクス（バイオインフォマティクス）データ**専用のストレージ、大規模並列解析ワークフロー（WDL / Nextflow / CWL 対応）、バリアントストアを提供（HIPAA 適格）。<br>・創薬研究や個別化医療（Precision Medicine）、バイオインフォマティクス ML モデル開発を加速。 | **ゲノム・マルチオミクスデータ**の保管・大規模解析、バイオインフォマティクス、創薬・個別化医療 |
+
+!!! tip "試験対策のポイント: 医療特化型サービスの使い分け"
+    - **診察会話（音声）→ 文字起こし＋生成AIによる構造化された臨床ノート作成（根拠リンク付き）** 👉 **AWS HealthScribe**
+    - **医療音声・口述筆記 → 高精度なテキスト書き起こし（文字起こしのみ）** 👉 **Amazon Transcribe Medical**
+    - **既存の非構造化医療テキスト → 病名・薬剤・PHI 抽出、ICD-10-CM / RxNorm / SNOMED CT 紐づけ** 👉 **Amazon Comprehend Medical**
+    - **病院間の医療データを HL7 FHIR 形式で統合・検索・ML 分析** 👉 **AWS HealthLake**
+    - **CT / MRI などの DICOM 医用画像の大規模保存・高速配信** 👉 **AWS HealthImaging**
+    - **DNA / RNA などのゲノム・オミクスデータ解析** 👉 **AWS HealthOmics**
+
+---
+
 ## 2. AWSサービス利用時の課金目安（コストガイド）
 
 第1分野で扱う「マネージドAIサービス（Amazon Comprehend / Amazon Rekognition等）」は、**完全従量課金**かつ**AWS無料利用枠（Free Tier）**が充実しています。
@@ -415,6 +462,13 @@ aws comprehend detect-sentiment \
         - ドキュメント/PDFからのテキスト・表・フォームデータの抽出 → **Amazon Textract**（OCR以上の構造化抽出）
         - 音声からテキスト変換 → **Amazon Transcribe**
         - テキストから自然な音声合成 → **Amazon Polly**
+    - **医療・ヘルスケア特化型サービスの選定 (すべて HIPAA 適格)**:
+        - 診察会話（音声）から文字起こし＋**生成AIで構造化された臨床ノート（元発話への根拠参照付き）**を自動作成 → **AWS HealthScribe**
+        - 医師の口述筆記・診察音声を医療専門用語対応で高精度にテキスト化（文字起こしのみ） → **Amazon Transcribe Medical**
+        - 非構造化医療テキスト（カルテ・所見等）から病名・薬剤・**PHI** を抽出し標準医療コード（**ICD-10-CM / RxNorm / SNOMED CT**）へ紐づけ → **Amazon Comprehend Medical**
+        - 医療データを **HL7 FHIR** 形式で統合・保存・時系列検索・SageMaker ML 分析 → **AWS HealthLake**
+        - **DICOM** 医用画像（CT / MRI / X線）の大規模保存・サブ秒配信 → **AWS HealthImaging**
+        - ゲノム（DNA/RNA）・マルチオミクスデータの保存・大規模解析 → **AWS HealthOmics**
     - **アルゴリズム選定の定番パターン**:
         - 表形式データでの高精度な予測（分類/回帰） → **XGBoost**
         - 疎（スパース）な高次元データでのクリック率予測・推薦 → **Factorization Machines (FM)**
@@ -447,6 +501,10 @@ aws comprehend detect-sentiment \
         - 「自社データが数百〜数千件程度しかないが、ディープラーニングモデルを開発したい」というシナリオでゼロからの学習を選ぶのは誤り。膨大なデータと計算コストが必要となるため、**事前学習済みモデルを用いた転移学習 (Amazon Bedrock や SageMaker JumpStart)** を選択するのが定石。
     - **Textract vs Rekognition**: 画像内の単なるテキスト読み取りや身分証・請求書からのデータ抽出は `Amazon Textract`。画像内の人物・物体・シーン・不適切画像の検出は `Amazon Rekognition`。
     - **Comprehend vs Translate**: 感情分析やエンティティ抽出は `Comprehend`。異なる言語間の翻訳は `Amazon Translate`。
+    - **HealthScribe vs Transcribe Medical vs Comprehend Medical**:
+        - 診察音声から**生成AIで構造化された臨床ノート（要約＋根拠リンク）**まで自動生成するのは `AWS HealthScribe`。
+        - 医療音声を正確に**文字起こし（テキスト化）するだけ**なら `Amazon Transcribe Medical`。
+        - すでにテキスト化されたカルテ・医師所見から**病名・薬剤・PHI 抽出や ICD-10-CM / RxNorm マッピング**を行うのは `Amazon Comprehend Medical`。
     - **ファインチューニング用データのファイル形式**:
         - CSV形式や単一のJSON配列（`[{...}, {...}]`）はファインチューニングの入力として不可。ストリーミングと分散処理に対応した **JSON Lines (JSONL: `.jsonl`)** 形式を用意する。
     - **Data Wrangler vs Ground Truth vs Clarify**:

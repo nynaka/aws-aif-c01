@@ -845,6 +845,8 @@ Sample vector (first 5): [0.03125, -0.0546875, 0.08984375, -0.01234, 0.04567]
     - **実験・開発環境の使い分け**:
         - コーディングなしでコンソール上からプロンプトやパラメータ（Temperature等）を試行し、Compare Mode で複数モデルの出力を横並び比較・プロトタイピングしたい 👉 **Amazon Bedrock Playground**
         - データ分析（Redshift/Glue/EMR/Athena）、ML（SageMaker AI）、生成AIアプリ開発（Bedrock）を単一のガバナンス・プロジェクト環境で部門横断的に協業開発したい 👉 **Amazon SageMaker Unified Studio**
+    - **業界特化型・マネージド生成AIサービスの活用**:
+        - 医師と患者の診察会話（音声）から、文字起こしと**生成AIによる構造化された臨床ノート（根拠となる元発話へのトレーサビリティ付き）**を HIPAA 適格に自動作成したい 👉 **AWS HealthScribe**（※その他の医療特化型AIサービスとの使い分けは [第1分野: 医療・ヘルスケア特化型 AWS AI/ML サービス](../domain1-ai-ml-fundamentals/index.md#19-aws-aiml-aws-for-health) および [第3分野用語集](../../glossary/domain3-foundation-models.md) を参照）
 
 !!! warning "引っかけポイント"
     - **Fine-tuning vs 継続的な事前トレーニングのデータ要件の違い**:

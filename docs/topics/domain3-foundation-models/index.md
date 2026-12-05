@@ -688,6 +688,166 @@ flowchart LR
 
 ---
 
+### 1.10 Amazon Quick（エージェント型AIワークスペース・BI統合プラットフォーム）
+
+**Amazon Quick**（旧称: Amazon Quick Suite、エンタープライズ向け展開に伴い **AWS Quick** とも呼称）は、従来のクラウド BI（ビジネスインテリジェンス）サービスである **Amazon QuickSight** を母体としつつ、生成AI・AIエージェント・社内データ検索・調査レポート作成・業務自動化を単一環境に統合した**フルマネージド型のエージェント型 AI ワークスペース**です。
+
+専門的なプログラミングや SQL クエリ記述を行わなくても、自然言語のチャットや AI エージェントを通じて「データの発見・分析・可視化」から「意思決定・業務アクションの自動実行」までをワンストップで完結できる点が特徴です。
+
+```mermaid
+flowchart LR
+    subgraph Sources ["社内外データソース"]
+        S1["クラウドストレージ / DB<br>(Amazon S3, Redshift 等)"]
+        S2["社内文書 / SaaS<br>(SharePoint, Confluence, Slack 等)"]
+        S3["外部情報 / Web・業界データ"]
+    end
+
+    Sources --> Index["Quick Index<br>(統合ナレッジベース / 権限継承)"]
+
+    subgraph Workspace ["Amazon Quick ワークスペース (自然言語チャット / AIエージェント)"]
+        Sight["Quick Sight<br>(BIダッシュボード・データ可視化)"]
+        Research["Quick Research<br>(横断調査・引用付きレポート生成)"]
+        Flows["Quick Flows<br>(ノーコード定型ワークフロー自動化)"]
+        Automate["Quick Automate<br>(複数システム横断の自律エージェント自動化)"]
+        Docs["Quick Docs / Sheets / Slides / Apps<br>(AI協働ドキュメント・アプリ作成)"]
+    end
+
+    Index --> Workspace
+```
+
+#### Amazon Quick の主要コンポーネント一覧
+
+| コンポーネント名 | 役割と主な機能 |
+| :--- | :--- |
+| **Quick Index** | Amazon S3、SharePoint、OneDrive、Confluence、Google Drive、各種データベース・SaaS などの社内外データソースを接続・自動インデックス化し、AI がアクセス権限（ACL）を考慮して根拠ある応答を行うための**統合ナレッジベース**を構築。 |
+| **Quick Sight**<br>*(旧 Amazon QuickSight)* | 従来のクラウド BI 機能を担うコンポーネント。構造化データの対話的なダッシュボード作成・可視化に加え、自然言語の質問からグラフやエグゼクティブサマリーを自動生成。 |
+| **Quick Research** | 社内データ（Quick Index）と信頼性の高い外部ニュース・業界データ・Web 情報を横断的に調査し、**出典（引用）付きの構造化された詳細な調査レポート**を自動作成。 |
+| **Quick Flows** | 定型的な業務タスクや定期的な調査レポートの作成・配信などの反復作業を、**ノーコード**で簡単に自動化・スケジュール実行できるワークフロー機能。 |
+| **Quick Automate** | AI エージェントを活用し、複数のアプリケーションやシステムにまたがる**複雑なマルチステップのビジネスプロセス**（承認フローや業務システム連携など）を構築・自動化する高度な自動化機能。 |
+| **Quick Docs / Sheets / Slides / Apps** | AI エージェントと人間がリアルタイムに共同編集できる文書・表計算・プレゼンテーション作成機能や、自然言語での対話を通じてインタラクティブな Web アプリを構築できる機能。 |
+
+#### 関連する AWS 生成AIサービスとの使い分け
+
+| 比較項目 | Amazon Quick | Amazon Q Business /<br>Amazon Q in QuickSight | Amazon Bedrock /<br>Bedrock Agents・AgentCore |
+| :--- | :--- | :--- | :--- |
+| **主な位置づけ** | BI・社内検索・調査・業務自動化を統合した**オールインワン AI ワークスペース** | 社内文書 Q&A アシスタント（Q Business）や QuickSight 内 BI 生成AI機能 | 自社独自の生成AIアプリ・カスタムエージェントを構築する **API / 開発基盤** |
+| **対象ユーザー** | ビジネスユーザー、データアナリスト、業務部門全般（ノーコード中心） | 業務部門の一般社員、BI ユーザー | アプリケーション開発者、ML / AI エンジニア |
+| **強み・選定ケース** | 構造化データの BI 分析から非構造化データの調査、複数システム間の業務自動化までを**1つのワークスペースで即座に導入**したい | 既存の社内ナレッジ検索アシスタントや QuickSight 上の自然言語 BI 分析をピンポイントに利用したい（※Quick との連携も可能） | 任意の基盤モデル・プロンプト・独自フレームワークを使い、**自社アプリへ柔軟に組み込み・カスタマイズ**したい |
+
+!!! tip "試験対策のポイント: Amazon Quick の押さえ方"
+    - **AIF-C01（Foundational レベル）**では、細かな画面操作よりも「**どのようなビジネス課題・ユースケースで Amazon Quick を選ぶか**」というサービスの位置づけと他サービスとの使い分けが重要です。
+    - 「コードを書かずに、社内データ検索・BI 可視化・調査レポート作成・エージェントによる業務ワークフロー自動化を一体的に行いたい」👉 **Amazon Quick**
+    - 「エンタープライズ向けのセキュリティ・プライバシー（アクセス権限の継承、入力データのモデル再学習への非利用など）を維持しながら、組織内のデータサイロを解消して迅速な意思決定を支援する」という文脈で押さえておきましょう。
+    - ※ AWS 公式のブランド展開により、資料やコンソール上で **Amazon Quick** / **AWS Quick**（旧称: Amazon Quick Suite、BI 部分は **Quick Sight** / 旧 Amazon QuickSight）と表記される場合がありますが、同一の統合 AI ワークスペースを指します。
+
+---
+
+### 1.11 Kiro（仕様駆動のエージェント型AI開発環境 / Agentic IDE）
+
+**Kiro**（AWS が提供するエージェント型 AI 開発プラットフォーム。一般に「Kiro」または「AWS Kiro」と呼称）は、**Amazon Bedrock** の基盤モデルをバックエンドに活用し、**仕様駆動開発（Spec-Driven Development）**によってプロトタイプから本番品質（Production-ready）のソフトウェア開発までを一貫支援する**エージェント型 AI 開発環境（Agentic IDE / CLI / Web）**です。
+
+プロンプトから場当たり的にコードを生成する「Vibe Coding（雰囲気でのコーディング）」では、要件の曖昧化や設計意図の不透明化・保守性低下が課題になります。Kiro はコードを書き始める前に AI エージェントと対話して構造化された仕様書（**Specs**）を作成・合意し、仕様を羅針盤として実装・テスト・自動化を進める点が最大の特徴です。
+
+```mermaid
+flowchart LR
+    Prompt["自然言語のプロンプト<br>(アイデア・機能要望)"] --> Req["① Requirements<br>(要件定義・受入基準)"]
+    Req --> Design["② Design<br>(アーキテクチャ・データ設計)"]
+    Design --> Tasks["③ Tasks<br>(実装タスク分解)"]
+    Tasks --> Impl["④ エージェント実装 & 検証<br>(コード生成 / プロパティベーステスト)"]
+
+    Steering["Steering Files<br>(規約・方針・技術スタック)"] -.-> Design
+    MCP["MCP (Model Context Protocol)<br>(外部ツール・ドキュメント連携)"] -.-> Impl
+    Impl --> Hooks["Agent Hooks<br>(ファイル保存等を契機に<br>テスト・ドキュメント自動更新)"]
+```
+
+#### Kiro の主要機能コンポーネント
+
+| 機能名 | 役割と主な特徴 |
+| :--- | :--- |
+| **Specs（仕様駆動開発 / Spec-Driven Development）** | 機能追加（Feature Specs）やバグ修正（Bugfix Specs）の際に、**Requirements（要件定義）→ Design（設計）→ Tasks（タスク分解）**の3段階で構造化された仕様書を AI と対話作成。仕様に沿った実装とテスト（プロパティベーステスト等による検証）を徹底し、保守性の高い本番コードを実現。 |
+| **Agent Hooks（エージェントフック）** | ファイルの保存・作成・削除などの開発イベントをトリガーに、ユニットテストの自動生成、ドキュメント更新、コード品質チェックなどの定型タスクを AI エージェントがバックグラウンドで自動実行。 |
+| **Steering Files & Context（ステアリングファイル）** | プロジェクト固有のコーディング規約、アーキテクチャ方針、利用技術スタックを定義したルールファイルを配置し、AI エージェントの振る舞いや生成コードの品質を一貫して制御。 |
+| **MCP（Model Context Protocol）連携** | 外部 API、データベース、社内ドキュメント、AWS リソースなどの外部コンテキストやツールを標準プロトコル（MCP）経由で統合し、エージェントの参照・操作範囲を拡張。 |
+
+#### 提供形態と Amazon Q Developer との使い分け
+
+- **提供形態**: **Kiro IDE**（Visual Studio Code / Code OSS ベースで既存の VS Code 拡張機能・設定をインポート可能）、**Kiro CLI**（ターミナル上でエージェントと対話・自動化する CLI ツール。従来の Amazon Q Developer CLI 機能が統合・発展）、**Kiro Web**（ブラウザベースのクラウド環境）の3形態で提供されています。
+
+| 比較項目 | Kiro | Amazon Q Developer | Amazon Bedrock / AgentCore |
+| :--- | :--- | :--- | :--- |
+| **主な位置づけ** | 仕様書（Specs）とフック自動化を軸にした**エージェント型 AI 統合開発環境（IDE / CLI / Web）** | 既存 IDE や AWS コンソールに組み込む**生成AIコーディング・クラウド支援アシスタント** | 自社独自の生成AIアプリ・業務エージェントを構築する **API / 実行基盤** |
+| **主な得意領域** | 要件定義・設計・タスク分解・実装・イベント駆動の自動テストまで、**構造化された本番開発フロー全体**をエージェントと推進 | 既存 IDE 内でのリアルタイムなコード補完、バグ修正、脆弱性スキャン、コード解説、Java バージョンアップグレード等の支援 | エンドユーザー向けチャットボット、RAG、業務自動化エージェントなどのアプリケーション開発 |
+
+!!! tip "試験対策のポイント: Kiro の押さえ方"
+    - 「単なるコード補完や Vibe Coding ではなく、**要件定義・設計・タスク分解という仕様駆動開発（Spec-Driven Development）**や**イベント駆動の Agent Hooks** によって、プロトタイプから本番品質のソフトウェア開発を AI エージェントで推進する AWS の開発環境」👉 **Kiro**
+    - 既存の IDE（VS Code や IntelliJ 等）や AWS コンソール上でコード補完・脆弱性スキャン・コード変換（例: Java アップグレード）を支援するアシスタント 👉 **Amazon Q Developer**（※なお CLI 機能などは Kiro ブランドへの統合が進んでいます）。
+
+---
+
+### 1.12 Strands Agents（モデル駆動型オープンソース AI エージェント SDK）
+
+**Strands Agents**（ストランズ・エージェント）は、AWS が開発・公開した**オープンソースの AI エージェント構築 SDK** です。  
+従来の複雑なワークフローやステートマシン（状態遷移グラフ）を人間がコードで細かく定義するアプローチとは異なり、基盤モデル（LLM）自身の高度な推論・計画・ツール呼び出し能力を中核に据える**「モデル駆動型（Model-Driven）」**の設計を採用しています。
+
+開発者は **「Model（基盤モデル）」「Tools（ツール群）」「Prompt（指示）」** の3要素を定義するだけで、数行のコードから本番レベルの自律型 AI エージェントを素早く構築・実行できます。
+
+```mermaid
+flowchart LR
+    subgraph Elements ["Strands Agents の3要素 (Model-Driven)"]
+        Model["Model<br>(Amazon Bedrock / Anthropic /<br>OpenAI / Ollama / LiteLLM 等)"]
+        Tools["Tools<br>(@tool 関数 / 組み込みツール /<br>MCP サーバー連携)"]
+        Prompt["Prompt<br>(システムプロンプト・タスク指示)"]
+    end
+
+    Elements --> Loop["エージェンティックループ<br>(推論 → ツール選択・実行 → 結果評価 → 回答)"]
+    Loop --> Multi["マルチエージェント連携<br>(Swarm / Graph / Workflow)"]
+    Loop --> Deploy["柔軟なデプロイ先<br>(Amazon Bedrock AgentCore /<br>AWS Lambda / ECS / ローカル等)"]
+```
+
+#### Strands Agents の主な特徴
+
+| 特徴 | 内容とメリット |
+| :--- | :--- |
+| **モデル駆動型（Model-Driven）設計** | 分岐やフローを手動で細かく組む代わりに、LLM の推論・計画・ツール呼び出し・リフレクション能力に任せて自律的にタスクを遂行。コード量を大幅に削減。 |
+| **モデル非依存（Model Agnostic）** | デフォルトの **Amazon Bedrock** に加え、Anthropic、OpenAI、Meta Llama、Ollama、LiteLLM 経由など多様なプロバイダのモデルを自由に切り替え可能。 |
+| **容易なツール定義と MCP ネイティブ対応** | Python の `@tool` デコレータ等で任意の関数を即座にエージェント用ツール化できるほか、20種類以上の組み込みツールや標準規格 **MCP（Model Context Protocol）** をネイティブサポート。 |
+| **マルチエージェント連携・可観測性** | **Swarm / Graph / Workflow** といったマルチエージェント協調パターンをビルトインで提供。さらに **OpenTelemetry** 対応のトレース・メトリクスにより本番運用時の可観測性も確保。 |
+| **マルチ言語・柔軟な実行環境** | Python / TypeScript 等に対応したライブラリとして動作し、ローカル開発や既存アプリ組み込みから、**Amazon Bedrock AgentCore**・AWS Lambda・Amazon ECS/EKS 等の本番環境までシームレスにデプロイ可能。 |
+
+??? note "参考: Strands Agents (Python) の最小実装イメージ"
+    ```python
+    from strands import Agent, tool
+
+    # 1. @tool デコレータで通常の Python 関数をエージェント用ツールに変換
+    @tool
+    def calculate_discount(price: float, rate: float) -> float:
+        """商品の割引後価格を計算する。"""
+        return round(price * (1 - rate), 2)
+
+    # 2. Model（デフォルトは Amazon Bedrock）+ Tools + Prompt の3要素でエージェントを初期化
+    agent = Agent(
+        system_prompt="あなたはECサイトの価格計算アシスタントです。",
+        tools=[calculate_discount],
+    )
+
+    # 3. 自然言語でタスクを依頼（エージェントが自律的にツールを呼び出して回答）
+    response = agent("12,000円の商品に15%割引を適用した価格を教えてください。")
+    print(response)
+    ```
+
+#### Strands Agents・Bedrock Agents・Bedrock AgentCore の役割の違い
+
+| 比較項目 | Strands Agents | Amazon Bedrock Agents | Amazon Bedrock AgentCore |
+| :--- | :--- | :--- | :--- |
+| **種別・役割** | エージェントを**コードで構築する**ためのオープンソース **SDK** | Bedrock 上でエージェントを**構築〜実行まで一括管理**するマネージドサービス | 任意フレームワークで作ったエージェントを**本番運用・ホスト**するマネージド基盤 |
+| **関係性・組み合わせ** | **Strands Agents** でエージェントを開発し、本番実行基盤として **Amazon Bedrock AgentCore** にデプロイする組み合わせが王道パターン | 最小限のコードで標準的な業務エージェントを素早く構築したい場合に単体利用 | Strands Agents / LangGraph / CrewAI 等で開発したエージェントに、Runtime・Gateway (MCP)・Memory・Identity・Observability を提供 |
+
+!!! tip "試験対策のポイント: Strands Agents の押さえ方"
+    - 「複雑な状態遷移を手動コーディングせず、**Model・Tools・Prompt の3要素**による**モデル駆動型（Model-Driven）**で AI エージェントを構築する AWS のオープンソース SDK」👉 **Strands Agents**
+    - **SDK（作る）= Strands Agents**、**本番実行・運用基盤（動かす・守る）= Amazon Bedrock AgentCore** という役割分担（組み合わせ利用）を押さえておくと、エージェント関連のアーキテクチャ問題が整理しやすくなります。
+
+---
+
 ## 2. AWSサービス利用時の課金目安（コストガイド）
 
 第3分野を検証する際、**最も注意すべきコストの落とし穴**があります。
@@ -847,6 +1007,9 @@ Sample vector (first 5): [0.03125, -0.0546875, 0.08984375, -0.01234, 0.04567]
         - データ分析（Redshift/Glue/EMR/Athena）、ML（SageMaker AI）、生成AIアプリ開発（Bedrock）を単一のガバナンス・プロジェクト環境で部門横断的に協業開発したい 👉 **Amazon SageMaker Unified Studio**
     - **業界特化型・マネージド生成AIサービスの活用**:
         - 医師と患者の診察会話（音声）から、文字起こしと**生成AIによる構造化された臨床ノート（根拠となる元発話へのトレーサビリティ付き）**を HIPAA 適格に自動作成したい 👉 **AWS HealthScribe**（※その他の医療特化型AIサービスとの使い分けは [第1分野: 医療・ヘルスケア特化型 AWS AI/ML サービス](../domain1-ai-ml-fundamentals/index.md#19-aws-aiml-aws-for-health) および [第3分野用語集](../../glossary/domain3-foundation-models.md) を参照）
+        - 開発なしで、社内データ検索（Quick Index）・BI可視化（Quick Sight）・引用付き調査レポート作成（Quick Research）・業務ワークフロー自動化（Quick Flows / Quick Automate）を一体化した AI ワークスペースを導入したい 👉 **Amazon Quick**（旧称: Amazon Quick Suite / 現 AWS Quick）
+        - 要件定義・設計・タスク分解の**仕様駆動開発（Spec-Driven Development）**やイベント駆動の **Agent Hooks** を活用し、AI エージェントと本番品質のソフトウェア開発を推進したい 👉 **Kiro**（IDE / CLI / Web）
+        - 複雑なフローを手動定義せず、**Model・Tools・Prompt** の3要素による**モデル駆動型（Model-Driven）**でモデル非依存・MCP対応の AI エージェントをコード構築したい 👉 **Strands Agents**（オープンソース SDK。本番運用は **Amazon Bedrock AgentCore** と組み合わせ可能）
 
 !!! warning "引っかけポイント"
     - **Fine-tuning vs 継続的な事前トレーニングのデータ要件の違い**:

@@ -214,8 +214,11 @@ Amazon SageMaker は、本格的な機械学習モデルの構築・学習・デ
 
 | サービス名 | カテゴリ | 主要な機能・ユースケース |
 | :--- | :---: | :--- |
+| **Amazon Quick**<br>*(旧 Amazon Quick Suite / 現 AWS Quick)* | AIワークスペース /<br>BI・業務自動化 | 従来の BI サービス（Amazon QuickSight）を母体に、生成AIとAIエージェントを統合した業務支援プラットフォーム。社内データ統合検索（**Quick Index**）、BI可視化（**Quick Sight**）、引用付き調査レポート生成（**Quick Research**）、ノーコード業務自動化（**Quick Flows** / **Quick Automate**）、AI協働ドキュメント作成を自然言語でワンストップ実行。 |
 | **Amazon Q Business** | エンタープライズ生成AI | 社内データソース（Wiki, Slack, Salesforce, S3等）と接続し、権限を考慮しながら社員の質問回答や文書作成を行う業務アシスタント。 |
 | **Amazon Q Developer** | 開発支援生成AI | IDEやコンソール内でコード補完、バグ修正、コード解説、Javaバージョンの自動アップグレードなどを支援（旧Amazon CodeWhispererを発展）。 |
+| **Kiro** | エージェント型<br>AI 開発環境 | AWSが提供する **Amazon Bedrock** 基盤のエージェント型 AI IDE / CLI / Web 開発プラットフォーム。要件定義・設計・タスク分解を行う**仕様駆動開発（Specs）**、ファイル保存等を契機にテストや文書更新を自動実行する **Agent Hooks**、規約制御の **Steering Files**、**MCP 連携**により、プロトタイプから本番品質の開発を一貫支援。 |
+| **Strands Agents** | AIエージェント<br>開発 SDK (OSS) | AWS が開発・公開したオープンソースの**モデル駆動型（Model-Driven）AI エージェント SDK**。**Model・Tools・Prompt** の3要素を定義するだけで自律型エージェントを構築でき、モデル非依存（Bedrock / Anthropic / OpenAI / Ollama 等）、`@tool` 関数化、**MCP ネイティブ対応**、マルチエージェント（Swarm / Graph / Workflow）をサポート。本番運用は **Amazon Bedrock AgentCore** 等へ柔軟にデプロイ可能。 |
 | **Amazon Q in QuickSight** | BI / データ分析生成AI | BIサービス Amazon QuickSight 内で、自然言語の質問（「先月の地域別売上トップ5は？」等）からグラフ・ダッシュボード・エグゼクティブサマリーを自動生成。 |
 | **Amazon Fraud Detector** | 不正検知 | 機械学習とAWSの不正対策ノウハウを活用し、オンライン決済詐欺、偽アカウント登録、アカウント乗っ取りなどの不正アクティビティをリアルタイムに検知するフルマネージドサービス。 |
 | **Amazon Rekognition** | コンピュータビジョン | 画像・動画の分析。物体・シーン検出、顔認識・顔比較、不適切コンテンツ（アダルト等）の検出、有名人検出、カスタムラベルによる独自物体検出。 |

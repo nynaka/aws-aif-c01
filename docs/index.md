@@ -88,7 +88,7 @@ flowchart TD
     - **主要AWSサービス**:
         - **Amazon Bedrock**: API経由のFM利用、Playground、ナレッジベース (Knowledge Bases)、エージェント (Agents / AgentCore)、ガードレール (Guardrails)、モデル評価、モデルカスタマイズ、モデル蒸留 (Model Distillation)、クロスリージョン推論、Prompt Management / Bedrock Flows (プロンプトチェーン)
         - **Amazon SageMaker**: Unified Studio（データ分析・ML・生成AI統合環境）、Studio、JumpStart、Canvas（ノーコードML）、Data Wrangler（データ前処理）、Ground Truth（ラベリング）、Clarify（バイアス・説明性）
-        - **AWS AI サービス**: Amazon Q (Business / Developer / in QuickSight)、Amazon Transcribe (音声認識)、Polly (音声合成)、Rekognition (画像・動画分析)、Comprehend (自然言語処理)、Textract (OCR)、Translate (翻訳)、Lex (対話ボット)、Kendra (検索)、Fraud Detector (不正検知)、Neptune ML (グラフ機械学習・不正検知)
+        - **AWS AI サービス**: Amazon Quick (AIワークスペース / BI・リサーチ・業務自動化)、Kiro (仕様駆動エージェント型AI IDE / CLI)、Strands Agents (モデル駆動型AIエージェントSDK)、Amazon Q (Business / Developer / in QuickSight)、Amazon Transcribe (音声認識)、Polly (音声合成)、Rekognition (画像・動画分析)、Comprehend (自然言語処理)、Textract (OCR)、Translate (翻訳)、Lex (対話ボット)、Kendra (検索)、Fraud Detector (不正検知)、Neptune ML (グラフ機械学習・不正検知)
 
 - **[第4分野: 責任あるAI (14%)](topics/domain4-responsible-ai/index.md)**（👉 [学習資料](topics/domain4-responsible-ai/index.md) / [用語集](glossary/domain4-responsible-ai.md)）
 
